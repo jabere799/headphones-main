@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!--=============== FAVICON ===============-->
+    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+    
+    <!--=============== REMIX ICONS ===============-->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!--=============== GOOGLE FONTS ===============-->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!--=============== CSS ===============-->
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <title>Neon Headphones Landing Page</title>
+
+    <style>
+        /*=============== RESET & VARIABLES ===============*/
+        * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; scroll-behavior:smooth;}
+        :root {
+            --primary-color: #00fff0;
+            --secondary-color: #ff00f0;
+            --bg-color: #0a0a0a;
+            --text-color: #ffffff;
+            --accent-color: #ff0099;
+            --button-hover: #00ffd5;
+        }
+
+        body {background-color: var(--bg-color); color: var(--text-color);}
+        a {text-decoration:none; color: inherit;}
+        img {max-width:100%; display:block;}
+
+        /*=============== HEADER ===============*/
+        header {position: fixed; width: 100%; top: 0; left: 0; background: rgba(0,0,0,0.8); z-index: 100;}
+        .nav {display:flex; justify-content: space-between; align-items:center; padding:1rem 2rem;}
+        .nav__logo img {height:50px;}
+        .nav__menu {display:flex; gap:2rem;}
+        .nav__link {color: var(--text-color); font-weight:500; position:relative; transition:0.3s;}
+        .nav__link::after {content:""; position:absolute; left:0; bottom:-5px; width:0; height:2px; background: var(--primary-color); transition:0.3s;}
+        .nav__link:hover::after {width:100%;}
+        .nav__toggle {display:none; font-size:1.8rem; cursor:pointer; color: var(--text-color);}
+
+        /*=============== HERO / HOME ===============*/
+        .home {display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:8rem 2rem; background: linear-gradient(135deg,#000,#111); min-height:100vh;}
+        .home__img {width:300px; transition: transform 0.6s ease;}
+        .home__img:hover {transform: scale(1.1);}
+        .home__title {font-size:3rem; font-weight:700; color: var(--primary-color);}
+        .home__subtitle {font-size:2rem; color: var(--accent-color); margin-bottom:1rem;}
+        .home__description {margin:1rem 0; font-size:1rem; line-height:1.5; max-width:500px;}
+        .button {display:inline-flex; align-items:center; gap:0.5rem; padding:0.7rem 1.5rem; border:none; cursor:pointer; font-weight:600; border-radius:8px; transition:0.3s; background: var(--accent-color); color: #fff;}
+        .button:hover {background: var(--button-hover); color: #000;}
+        .home__price {margin-left:1rem; font-weight:700; font-size:1.2rem; color: var(--primary-color);}
+
+        /*=============== SECTIONS ===============*/
+        section {padding:6rem 2rem; position: relative;}
+        .section__title {font-size:2.5rem; font-weight:700; text-align:center; margin-bottom:3rem; background: linear-gradient(90deg, #00fff0, #ff00f0); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
+        .section__container {display:grid; gap:2rem; align-items:center;}
+        .grid {display:grid; gap:2rem;}
+        .specs__content {display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:2rem;}
+        .specs__data {text-align:center; padding:1.5rem; border-radius:12px; background: rgba(255,255,255,0.05); transition:0.3s;}
+        .specs__data:hover {background: rgba(0,255,255,0.1); transform: translateY(-5px);}
+        .specs__icon {font-size:2.5rem; margin-bottom:1rem; color: var(--primary-color);}
+        .specs__subtitle {color: var(--accent-color); font-weight:500;}
+
+        /*=============== PRODUCTS ===============*/
+        .products__container {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2rem;}
+        .products__card {background: rgba(255,255,255,0.05); border-radius:15px; overflow:hidden; transition:0.4s; text-align:center; padding:1rem;}
+        .products__card:hover {transform: scale(1.05); box-shadow: 0 0 20px var(--primary-color);}
+        .products__img {transition:0.4s;}
+        .products__card:hover .products__img {transform: scale(1.1);}
+        .products__title {margin:1rem 0 0.5rem; font-weight:700; color: var(--primary-color);}
+        .products__price {font-weight:600; color: var(--accent-color);}
+        .products__button {background: var(--primary-color); color:#000; border-radius:50%; width:45px; height:45px; justify-content:center;}
+        .products__button:hover {background: var(--accent-color); transform: scale(1.1);}
+
+        /*=============== FOOTER ===============*/
+        footer {background: #111; padding:4rem 2rem; color: #aaa;}
+        .footer__container {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2rem;}
+        .footer__title {font-weight:700; color: var(--primary-color); margin-bottom:1rem;}
+        .footer__links {list-style:none;}
+        .footer__link {display:block; margin:0.5rem 0; transition:0.3s;}
+        .footer__link:hover {color: var(--accent-color);}
+        .footer__social {display:flex; gap:1rem; margin-top:1rem;}
+        .footer__copy {text-align:center; margin-top:2rem; font-size:0.9rem;}
+
+        /*=============== MEDIA QUERIES ===============*/
+        @media screen and (max-width:768px){
+            .nav__menu {display:none; flex-direction:column; background:#111; position:fixed; top:0; right:0; height:100%; width:250px; padding:2rem;}
+            .nav__toggle {display:block;}
+            .home {padding:6rem 1rem;}
+        }
+    </style>
+</head>
+<body>
+    <!--=============== HEADER ===============-->
+    <header>
+        <nav class="nav container">
+            <a href="#" class="nav__logo">
+                <img src="assets/img/logo.png" alt="">
+            </a>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li><a href="#home" class="nav__link active-link">Home</a></li>
+                    <li><a href="#specs" class="nav__link">Specs</a></li>
+                    <li><a href="#case" class="nav__link">Case</a></li>
+                    <li><a href="#products" class="nav__link">Products</a></li>
+                </ul>
+            </div>
+
+            <div class="nav__toggle" id="nav-toggle">
+                <i class="ri-function-line"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!--=============== HOME / HERO ===============-->
+    <section class="home" id="home">
+        <img src="assets/img/home.png" alt="" class="home__img">
+        <h1 class="home__title">On Ear</h1>
+        <h2 class="home__subtitle">Beats 3 Neon</h2>
+        <p class="home__description">
+            Experience futuristic sound with wireless freedom. Neon accents and sleek design redefine your listening.
+        </p>
+        <a href="#" class="button">
+            <i class="ri-shopping-bag-line"></i> Add to Bag
+            <span class="home__price">$299</span>
+        </a>
+    </section>
+
+    <!--=============== SPECS ===============-->
+    <section class="specs" id="specs">
+        <h2 class="section__title">Specs</h2>
+        <div class="specs__container container">
+            <div class="specs__content">
+                <div class="specs__data">
+                    <i class="ri-bluetooth-line specs__icon"></i>
+                    <h3 class="specs__title">Connection</h3>
+                    <span class="specs__subtitle">Bluetooth v5.2</span>
+                </div>
+                <div class="specs__data">
+                    <i class="ri-battery-charge-line specs__icon"></i>
+                    <h3 class="specs__title">Battery</h3>
+                    <span class="specs__subtitle">Duration 40h</span>
+                </div>
+                <div class="specs__data">
+                    <i class="ri-plug-line specs__icon"></i>
+                    <h3 class="specs__title">Load</h3>
+                    <span class="specs__subtitle">Fast charge 4.2-AAC</span>
+                </div>
+                <div class="specs__data">
+                    <i class="ri-mic-line specs__icon"></i>
+                    <h3 class="specs__title">Microphone</h3>
+                    <span class="specs__subtitle">Supports Siri & Google</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--=============== PRODUCTS ===============-->
+    <section class="products" id="products">
+        <h2 class="section__title">Choose Your Style</h2>
+        <div class="products__container">
+            <article class="products__card">
+                <img src="assets/img/product1.png" alt="" class="products__img">
+                <h3 class="products__title">Black</h3>
+                <span class="products__price">$249</span>
+                <button class="products__button"><i class="ri-shopping-bag-line"></i></button>
+            </article>
+            <article class="products__card">
+                <img src="assets/img/product2.png" alt="" class="products__img">
+                <h3 class="products__title">Red Black</h3>
+                <span class="products__price">$249</span>
+                <button class="products__button"><i class="ri-shopping-bag-line"></i></button>
+            </article>
+            <article class="products__card">
+                <img src="assets/img/product3.png" alt="" class="products__img">
+                <h3 class="products__title">Night Black</h3>
+                <span class="products__price">$249</span>
+                <button class="products__button"><i class="ri-shopping-bag-line"></i></button>
+            </article>
+        </div>
+    </section>
+
+    <!--=============== FOOTER ===============-->
+    <footer>
+        <div class="footer__container">
+            <div>
+                <h3 class="footer__title">Products</h3>
+                <ul class="footer__links">
+                    <li><a href="#" class="footer__link">Headphones</a></li>
+                    <li><a href="#" class="footer__link">Earphones</a></li>
+                    <li><a href="#" class="footer__link">Earbuds</a></li>
+                    <li><a href="#" class="footer__link">Accessories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer__title">Support</h3>
+                <ul class="footer__links">
+                    <li><a href="#" class="footer__link">Help</a></li>
+                    <li><a href="#" class="footer__link">Register</a></li>
+                    <li><a href="#" class="footer__link">Updates</a></li>
+                </ul>
+            </div>
+            <div>
+                <form action="" class="footer__form">
+                    <input type="email" placeholder="Email" class="footer__input">
+                    <button class="button"><i class="ri-send-plane-line"></i> Subscribe</button>
+                </form>
+                <div class="footer__social">
+                    <a href="#" class="footer__social-link"><i class="ri-facebook-fill"></i></a>
+                    <a href="#" class="footer__social-link"><i class="ri-instagram-line"></i></a>
+                    <a href="#" class="footer__social-link"><i class="ri-twitter-line"></i></a>
+                </div>
+            </div>
+        </div>
+        <p class="footer__copy">All rights reserved &copy; 2025</p>
+    </footer>
+
+    <!--=============== MAIN JS ===============-->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
